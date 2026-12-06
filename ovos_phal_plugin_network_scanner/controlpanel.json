@@ -1,0 +1,81 @@
+{
+ "controlpanel": 1,
+ "id": "network-scanner",
+ "title": "netscan.title",
+ "heading": "netscan.heading",
+ "group": "everyday",
+ "order": 60,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.netscan.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "netscan.intro"
+  },
+  {
+   "type": "status",
+   "query": "ovos.netscan.panel.status",
+   "refresh": 30,
+   "rows": [
+    {"label": "netscan.status.internet", "value": "{internet@netscan.internet}"},
+    {"label": "netscan.status.home", "value": "{home}", "empty": "netscan.status.nobody_home", "when": "!nobody"},
+    {"label": "netscan.status.away", "value": "{away}", "when": "away"},
+    {"label": "netscan.status.devices", "value": "{devices}", "when": "scanned"},
+    {"label": "netscan.status.scanned", "value": "{scanned:time}", "when": "scanned"},
+    {"text": "netscan.status.start", "when": "nobody"}
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "netscan.followed.heading",
+   "query": "ovos.netscan.panel.followed",
+   "key": "id",
+   "title": "{name}",
+   "text": "{state@netscan.state}",
+   "meta": "netscan.followed.meta",
+   "empty": "netscan.followed.empty",
+   "refresh": 30,
+   "rename": {"field": "name", "send": "ovos.netscan.panel.rename", "label": "common.rename", "max_length": 60},
+   "actions": [
+    {"label": "netscan.unfollow", "send": "ovos.netscan.panel.unfollow", "confirm": "netscan.unfollow.sure"}
+   ]
+  },
+  {
+   "type": "actions",
+   "heading": "netscan.devices.heading",
+   "actions": [
+    {"label": "netscan.scan", "send": "ovos.netscan.panel.scan", "done": "netscan.scan.done", "privileged": false}
+   ]
+  },
+  {
+   "type": "list",
+   "query": "ovos.netscan.panel.devices",
+   "key": "key",
+   "title": "{label}",
+   "text": "{ip}  {vendor}",
+   "meta": "netscan.device.meta",
+   "empty": "netscan.devices.empty",
+   "refresh": 10,
+   "actions": [
+    {"label": "netscan.follow", "send": "ovos.netscan.panel.follow", "when": "can_follow", "done": "netscan.follow.done"}
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "netscan.settings.heading",
+   "advanced": true,
+   "fields": [
+    {"name": "away_minutes", "label": "netscan.settings.away", "type": "number", "min": 2, "max": 120,
+     "step": 1, "default": 10, "hint": "netscan.settings.away.hint"},
+    {"name": "notify_new", "label": "netscan.settings.new", "type": "checkbox", "default": false,
+     "hint": "netscan.settings.new.hint"},
+    {"name": "internet_check", "label": "netscan.settings.internet", "type": "checkbox", "default": true,
+     "hint": "netscan.settings.internet.hint"},
+    {"name": "internet_hosts", "label": "netscan.settings.hosts", "type": "lines",
+     "default": ["1.1.1.1:443", "9.9.9.9:443"], "show_when": {"internet_check": true},
+     "hint": "netscan.settings.hosts.hint"}
+   ],
+   "save": {"config": "PHAL.ovos-PHAL-plugin-network-scanner", "reload": "ovos.netscan.reload"}
+  }
+ ]
+}
