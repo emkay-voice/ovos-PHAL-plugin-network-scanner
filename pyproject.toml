@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-PHAL-plugin-network-scanner"
-version = "0.1.0"
+version = "0.1.1"
 description = "OpenVoiceOS PHAL plugin: what is on the local network, who is home and whether the internet works - found on your own network, no setup, nothing sent out"
 readme = "README.md"
 license = {text = "Apache-2.0"}

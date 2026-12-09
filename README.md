@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner (PHAL plugin)
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-PHAL-plugin-network-scanner/main/icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner (PHAL plugin)
 
 
 What is on your local network, who is home and whether the internet works –
@@ -28,7 +28,7 @@ Those events are what [Emkay Blocks](https://blocks.emkay.ai) and other skills
 start from: "when Mum comes home, say welcome and turn on the light", "when the
 internet goes, say so".
 
-The whole contract is in [SPEC.md](SPEC.md).
+The whole contract is in [SPEC.md](https://github.com/emkay-voice/ovos-PHAL-plugin-network-scanner/blob/main/SPEC.md).
 
 ## Setting it up
 
