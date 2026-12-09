@@ -3,8 +3,18 @@
  "id": "network-scanner",
  "title": "netscan.title",
  "heading": "netscan.heading",
- "group": "everyday",
- "order": 60,
+ "group": "home",
+ "groups": [
+  {
+   "id": "home",
+   "title": {
+    "key": "nav.group.home",
+    "label": "Home"
+   },
+   "order": 9,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "bus": "ovos.netscan.",
  "blocks": [
