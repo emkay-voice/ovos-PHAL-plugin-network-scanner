@@ -1,0 +1,61 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.internet.back:
+    when: the internet answers again
+    data: down_for (seconds), source
+  ovos.internet.lost:
+    when: 'the internet has not answered twice in a row. router: the router doesn''t answer either. provider: the
+      router answers, so the trouble is outside the house'
+    data: 'cause: router or provider, source'
+  ovos.netscan.device.new:
+    when: A device never seen before joined the network – only when notify_new is on
+    data: label, ip, mac, vendor
+  ovos.presence.arrived:
+    when: A followed device was seen again after it had left
+    data: id, name, since (epoch seconds), source
+  ovos.presence.left:
+    when: A followed device has not been seen for away_minutes
+    data: id, name, since (when it was last seen), source
+listens:
+  ovos.netscan.devices.get:
+    does: answers with the devices seen on the LAN
+    reply: the same, from a scan less than five minutes old if there is one
+  ovos.netscan.follow:
+    does: follows a device (a phone) as a person, for "who is home?"
+    data: mac, name, ip (optional)
+    reply: '{"ok": true, "id"}. Following it again renames it'
+  ovos.netscan.internet.get:
+    does: answers whether the internet can be reached
+    reply: '{"online": true/false/null, "cause", "since", "checking"} – checking false when the check is turned
+      off'
+  ovos.netscan.panel.devices:
+    does: 'control panel: the devices seen'
+  ovos.netscan.panel.follow:
+    does: 'control panel: follows a device as a person'
+  ovos.netscan.panel.followed:
+    does: 'control panel: the devices followed as people'
+  ovos.netscan.panel.rename:
+    does: 'control panel: names a followed device'
+  ovos.netscan.panel.scan:
+    does: 'control panel: looks through the LAN now'
+  ovos.netscan.panel.status:
+    does: 'control panel: when the LAN was last looked through, and the internet'
+  ovos.netscan.panel.unfollow:
+    does: 'control panel: stops following a device'
+  ovos.netscan.presence.get:
+    does: answers who is home – the followed phones seen on the LAN
+    reply: '{"devices": [{"id", "name", "state", "since"}]} – state is home, away or unknown (still looking)'
+  ovos.netscan.reload:
+    does: reads its settings again
+    data: config
+    reply: uses new settings at once (the control panel sends it after saving)
+  ovos.netscan.scan:
+    does: looks through the LAN now
+    reply: 'A fresh scan: {"network": {"ip", "prefix", "gateway", "interface"}, "devices": [device], "at"}. Takes
+      some seconds (mDNS listens for 4)'
+  ovos.netscan.unfollow:
+    does: stops following a device
+    data: id
+    reply: '{"ok": true}, or {"ok": false, "error": "netscan.err.gone"}'
